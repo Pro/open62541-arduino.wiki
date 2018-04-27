@@ -22,5 +22,29 @@ Optionally for the Status LEDs
 
 To connect the Olimex Debugger with your ESP32 Feather board, you need 7 Jumper cables.
 
+The number-char combination in parentheses is the hole I used on my breadboard.
 
+* (J2) - 3V -> Red -> VCC
+* (J4) - GND -> Black -> GND
+* (A6) - EN -> White -> TRST (Allows to reset the controller from the debugger)
+* (A8) - 13 -> Blue -> TLK/TCK
+* (A9) - 12 -> Orange -> TDI
+* (A12) - 15 -> Green -> TDO
+* (A14) - 14 -> Yellow -> TMS
+
+**Note:** the JTAG 20 Pin interface in the following picture is the socket, and not the plug view. To connect your ESP32 with the Plug provided by Olimex you need to mirror the view correspondingly (check the images below).
+
+[[images/pinout_small.png]]
+
+The connected setup then looks like this:
+
+[[images/olimex_complete.jpg]]
+
+[[images/olimex_plug.jpg]]
+
+With the board and all the (optional) leds the final setup is this:
+
+[[images/board_complete.jpg]]
+
+## Software installation
 
