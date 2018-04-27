@@ -48,3 +48,21 @@ With the board and all the (optional) leds the final setup is this:
 
 ## Software installation
 
+For the following steps I'm assuming that you are using a Linux OS, like Ubuntu 16.04 (where I tested the setup). Other OSes are probably also supported, but the commands may differ.
+
+1. Clone the OpenOCD ESP32 repository. `git clone https://github.com/espressif/openocd-esp32.git $HOME/esp32/openocd-esp`
+2. Open the file `openocd-esp/tcl/target/esp32.cfg` and enable/uncomment the line `set ESP32_RTOS none`
+3. Build OpenOCD and set an install target, e.g. `$HOME/esp/openocd-esp-install`
+```bash
+cd openocd-esp
+./bootstrap
+./configure --prefix=$HOME/esp/openocd-esp-install
+make
+make install
+```
+4. Copy the config file `cp $HOME/esp/openocd-esp/tcl/target/esp32.cfg $HOME/esp/openocd-esp-install/esp32.cfg`
+5. Modify the just copied fileand enable/uncomment the line `set ESP32_RTOS none` and add the two lines at the beginning:
+```
+source [find interface/ftdi/olimex-arm-usb-ocd-h.cfg]
+adapter_khz 2000
+```
