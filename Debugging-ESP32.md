@@ -67,3 +67,7 @@ $HOME/esp/openocd-esp-install/bin/openocd -f tools\OpenOCD\featheresp32.cfg
 or if you are using the OpenOCD Plugin in CLion, you can use some similar settings:
 
 [[images/openocd_clion.png]]
+
+## Debugging
+
+Now you can start the gdb debugger `arduino-1.8.5/hardware/espressif/esp32/tools/xtensa-esp32-elf/bin/xtensa-esp32-elf-gdb` with your .elf file and it should do a remote debugging using openOCD.
