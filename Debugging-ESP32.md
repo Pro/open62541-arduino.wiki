@@ -60,9 +60,10 @@ cd openocd-esp
 make
 make install
 ```
-4. Copy the config file `cp $HOME/esp/openocd-esp/tcl/target/esp32.cfg $HOME/esp/openocd-esp-install/esp32.cfg`
-5. Modify the just copied fileand enable/uncomment the line `set ESP32_RTOS none` and add the two lines at the beginning:
+4. To start OpenOCD, use the file in `tools\OpenOCD\featheresp32.cfg`:
 ```
-source [find interface/ftdi/olimex-arm-usb-ocd-h.cfg]
-adapter_khz 2000
+$HOME/esp/openocd-esp-install/bin/openocd -f tools\OpenOCD\featheresp32.cfg
 ```
+or if you are using the OpenOCD Plugin in CLion, you can use some similar settings:
+
+[[images/openocd_clion.png]]
